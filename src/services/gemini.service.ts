@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 
-class GeminiService {
+export class GeminiService {
     apiKey: string;
     modelName: string;
     genAI: GoogleGenAI;
@@ -53,4 +53,4 @@ class GeminiService {
   }
 }
 
-export default GeminiService;
+

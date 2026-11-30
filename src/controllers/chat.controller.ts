@@ -1,10 +1,14 @@
-import express from "express";
-import GeminiService from "../services/gemini.service.ts";
-import { error } from "node:console";
+import type {NextFunction, Request, Response } from "express";
+import {GeminiService} from "../services/gemini.service.ts";
+import type { Chat } from "@google/genai";
 
-const router = express.Router();
 
-router.post("/chat", async (req, res) => {
+export class ChatController{
+ static async generateResponse(
+    req: Request, 
+    res: Response, 
+    next: NextFunction
+ ) {
     const { message } = req.body;
 
     if (!message) {
@@ -22,7 +26,7 @@ router.post("/chat", async (req, res) => {
     } catch(error:any) {
       console.error("Error generating response from Gemini:", error);
       res.status(500).json({ error: "Failed to get a response from the AI." });
-    }
-} );
+    };
+}
+}
 
-export default router;
